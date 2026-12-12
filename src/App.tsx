@@ -39,18 +39,48 @@ import {
 
 gsap.registerPlugin(ScrollTrigger);
 
-const NOTIFICATIONS = [
-  { text: 'Una empresa automatizó sus notificaciones por WhatsApp', time: 'Hace 6 min' },
-  { text: 'Una empresa redujo horas de trabajo manual con automatización', time: 'Hace 18 min' },
-  { text: 'Una plataforma integró IA para automatizar la atención al cliente', time: 'Hace 34 min' },
-  { text: 'Una empresa conectó sus sistemas con una integración personalizada', time: 'Hace 2 h' },
-  { text: 'Un equipo automatizó la gestión de cientos de candidatos', time: 'Hace 5 h' },
-  { text: 'Una empresa comenzó a automatizar procesos repetitivos', time: 'Hace 1 día' },
-  { text: 'Una empresa implementó un asistente inteligente para sus clientes', time: 'Hace 3 días' },
-  { text: 'Una empresa optimizó sus procesos con soluciones de IA', time: 'Hace 1 semana' },
-  { text: 'Una empresa digitalizó uno de sus procesos operativos', time: 'Hace 2 semanas' },
-  { text: 'Una empresa integró sus plataformas para trabajar en un solo flujo', time: 'Hace 1 mes' },
-  { text: 'Una empresa automatizó tareas que antes requerían trabajo manual', time: 'Hace 2 meses' },
+// Enlaces rastreables hacia las páginas estáticas SEO/GEO (generadas por scripts/seo/generate.mjs).
+const FOOTER_LINKS: { title: string; links: [string, string][] }[] = [
+  {
+    title: 'Soluciones',
+    links: [
+      ['Automatización para empresas', '/automatizacion-empresas/'],
+      ['Automatización para pymes', '/automatizacion-pymes/'],
+      ['Catálogo de automatizaciones', '/catalogo/'],
+      ['Sectores', '/sectores/'],
+      ['Preguntas frecuentes', '/preguntas-frecuentes/'],
+    ],
+  },
+  {
+    title: 'Más buscadas',
+    links: [
+      ['Chatbot de WhatsApp', '/catalogo/chatbot-whatsapp-empresas/'],
+      ['Facturación electrónica DIAN', '/catalogo/facturacion-electronica-dian/'],
+      ['Agentes de IA', '/catalogo/agente-ia-atencion-cliente/'],
+      ['Control de inventario', '/catalogo/sistema-control-inventario/'],
+      ['Software a la medida', '/catalogo/software-a-la-medida/'],
+    ],
+  },
+  {
+    title: 'Ciudades',
+    links: [
+      ['Medellín', '/automatizacion/medellin/'],
+      ['Bogotá', '/automatizacion/bogota/'],
+      ['Cali', '/automatizacion/cali/'],
+      ['Barranquilla', '/automatizacion/barranquilla/'],
+      ['Todas las ciudades', '/automatizacion/'],
+    ],
+  },
+  {
+    title: 'Pymes',
+    links: [
+      ['Pymes en Medellín', '/automatizacion-pymes/medellin/'],
+      ['Pymes en Bogotá', '/automatizacion-pymes/bogota/'],
+      ['Pymes en Cali', '/automatizacion-pymes/cali/'],
+      ['Pymes en Bucaramanga', '/automatizacion-pymes/bucaramanga/'],
+      ['Sobre DREAMBOAT S.A.S.', '/empresa/'],
+    ],
+  },
 ];
 
 function App() {
@@ -72,9 +102,6 @@ function App() {
   const [formSubmitted, setFormSubmitted] = useState(false);
   const [formLoading, setFormLoading] = useState(false);
   const [formError, setFormError] = useState('');
-
-  const [toastIndex, setToastIndex] = useState(0);
-  const [toastVisible, setToastVisible] = useState(true);
 
   const heroTitleRef = useRef<HTMLHeadingElement>(null);
   const heroBadgeRef = useRef<HTMLDivElement>(null);
@@ -99,13 +126,6 @@ function App() {
   const moneySavedCOP = Math.round(hoursSaved * tarifaHora);
   const roiPercent = Math.round(((moneySavedCOP - INVERSION_TIPO) / INVERSION_TIPO) * 100);
   const paybackMonths = moneySavedCOP > 0 ? (INVERSION_TIPO / moneySavedCOP).toFixed(1) : '—';
-
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setToastIndex((prev) => (prev + 1) % NOTIFICATIONS.length);
-    }, 12000);
-    return () => clearInterval(interval);
-  }, []);
 
   useEffect(() => {
     const ctx = gsap.context(() => {
@@ -1171,28 +1191,33 @@ function App() {
         </section>
       </main>
 
-      {toastVisible && (
-        <div className="fixed bottom-5 left-5 z-40 max-w-xs sm:max-w-sm p-3.5 rounded-lg theme-card border border-[#cd326c]/40 shadow-lg flex items-center justify-between gap-3 text-xs bg-white dark:bg-[#191818]">
-          <div className="flex items-center gap-2.5">
-            <div className="w-7 h-7 rounded-full bg-[#cd326c]/20 text-[#cd326c] flex items-center justify-center shrink-0">
-              <Zap className="w-4 h-4" />
+      <nav
+        aria-label={lang === 'es' ? 'Soluciones y cobertura' : 'Solutions and coverage'}
+        className="border-t border-gray-200 dark:border-gray-800 px-4 sm:px-6 py-10 bg-gray-50 dark:bg-[#161515] text-sm"
+      >
+        <div className="max-w-7xl mx-auto grid gap-8 grid-cols-2 md:grid-cols-4">
+          {FOOTER_LINKS.map((col) => (
+            <div key={col.title}>
+              <h2 className="font-sans font-extrabold text-[#000000] dark:text-[#fbfbfb] mb-3">{col.title}</h2>
+              <ul className="space-y-1.5">
+                {col.links.map(([label, href]) => (
+                  <li key={href}>
+                    <a href={href} className="text-gray-600 dark:text-slate-400 hover:text-[#cd326c] transition-colors">
+                      {label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
             </div>
-            <div>
-              <div className="font-bold text-[#000000] dark:text-[#fbfbfb] leading-tight">
-                {NOTIFICATIONS[toastIndex].text}
-              </div>
-              <div className="text-[10px] text-gray-500 dark:text-slate-400 mt-0.5">{NOTIFICATIONS[toastIndex].time}</div>
-            </div>
-          </div>
-          <button
-            onClick={() => setToastVisible(false)}
-            className="text-gray-500 hover:text-[#000000] dark:hover:text-white p-1"
-            aria-label="Close notification"
-          >
-            <X className="w-3.5 h-3.5" />
-          </button>
+          ))}
         </div>
-      )}
+        <p className="max-w-7xl mx-auto mt-8 pt-5 border-t border-gray-200 dark:border-gray-800 text-xs text-gray-500 dark:text-slate-500">
+          DREAMBOAT S.A.S. · NIT 902.134.680-6 · Matrícula mercantil N.º 86484812, Cámara de Comercio de Medellín para Antioquia · CIIU 6201 ·{' '}
+          <a href="/empresa/" className="underline hover:text-[#cd326c]">
+            {lang === 'es' ? 'Datos de la empresa' : 'Company details'}
+          </a>
+        </p>
+      </nav>
 
       <footer className="border-t border-gray-200 text-center dark:border-gray-800 px-6 py-6 bg-white dark:bg-[#111010] text-[#000000] dark:text-[#fbfbfb] flex flex-col sm:flex-row items-center justify-center gap-4 ">
         <aside className="flex items-center justify-center gap-1.5">
