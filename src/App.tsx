@@ -5,6 +5,17 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import emailjs from '@emailjs/browser';
 import logoImg from './assets/logo-dreamboatsoft.webp';
 import {
+  SEO_PATHS,
+  CATALOG_COUNT,
+  CITY_COUNT,
+  SECTOR_COUNT,
+  SERVICE_LINKS,
+  CASE_LINKS,
+  FEATURED_CATALOG,
+  FEATURED_SECTORS,
+  FEATURED_CITIES,
+} from './seoLinks';
+import {
   Bot,
   Mail,
   Receipt,
@@ -35,6 +46,9 @@ import {
   Heart,
   Navigation,
   Activity,
+  Building2,
+  Store,
+  LayoutGrid,
 } from 'lucide-react';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -294,7 +308,7 @@ function App() {
             </a>
           </div>
 
-          <nav className="hidden md:flex items-center gap-5 text-xs font-bold text-[#000000] dark:text-[#fbfbfb] whitespace-nowrap">
+          <nav className="hidden lg:flex items-center gap-4 text-xs font-bold text-[#000000] dark:text-[#fbfbfb] whitespace-nowrap">
             <a href="#calculadora" className="hover:text-[#cd326c] transition-colors flex items-center gap-1">
               <Calculator className="w-3.5 h-3.5 text-[#cd326c] shrink-0" />
               <span>{lang === 'es' ? 'ROI' : 'ROI Calc'}</span>
@@ -302,14 +316,20 @@ function App() {
             <a href="#servicios" className="hover:text-[#cd326c] transition-colors">
               {lang === 'es' ? 'Servicios' : 'Services'}
             </a>
-            <a href="#comparativa" className="hover:text-[#cd326c] transition-colors">
-              {lang === 'es' ? 'Comparativa' : 'Comparison'}
+            <a href={SEO_PATHS.catalogo} className="hover:text-[#cd326c] transition-colors">
+              {lang === 'es' ? 'Catálogo' : 'Catalog'}
+            </a>
+            <a href={SEO_PATHS.empresas} className="hover:text-[#cd326c] transition-colors">
+              {lang === 'es' ? 'Empresas' : 'Enterprise'}
+            </a>
+            <a href={SEO_PATHS.pymes} className="hover:text-[#cd326c] transition-colors">
+              {lang === 'es' ? 'Pymes' : 'SMBs'}
+            </a>
+            <a href={SEO_PATHS.ciudades} className="hover:text-[#cd326c] transition-colors">
+              {lang === 'es' ? 'Ciudades' : 'Cities'}
             </a>
             <a href="#casos" className="hover:text-[#cd326c] transition-colors">
               {lang === 'es' ? 'Casos' : 'Cases'}
-            </a>
-            <a href="#medellin" className="hover:text-[#cd326c] transition-colors">
-              {lang === 'es' ? 'Nosotros' : 'About'}
             </a>
           </nav>
 
@@ -341,7 +361,7 @@ function App() {
 
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="md:hidden p-2 rounded-lg border border-[#cd326c]/30 text-[#000000] dark:text-[#fbfbfb]"
+              className="lg:hidden p-2 rounded-lg border border-[#cd326c]/30 text-[#000000] dark:text-[#fbfbfb]"
               aria-label="Toggle mobile menu"
             >
               {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
@@ -350,7 +370,7 @@ function App() {
         </div>
 
         {mobileMenuOpen && (
-          <div className="md:hidden border-t border-[#cd326c]/20 bg-white dark:bg-[#111010] px-6 py-6 space-y-3 flex flex-col text-left">
+          <div className="lg:hidden border-t border-[#cd326c]/20 bg-white dark:bg-[#111010] px-6 py-6 space-y-3 flex flex-col text-left">
             <a
               href="#calculadora"
               onClick={() => setMobileMenuOpen(false)}
@@ -380,6 +400,22 @@ function App() {
             >
               {lang === 'es' ? 'Casos Reales' : 'Real Cases'}
             </a>
+            {[
+              [lang === 'es' ? 'Catálogo de automatizaciones' : 'Automation catalog', SEO_PATHS.catalogo],
+              [lang === 'es' ? 'Para empresas' : 'For enterprises', SEO_PATHS.empresas],
+              [lang === 'es' ? 'Para pymes' : 'For SMBs', SEO_PATHS.pymes],
+              [lang === 'es' ? 'Ciudades de Colombia' : 'Colombian cities', SEO_PATHS.ciudades],
+              [lang === 'es' ? 'Sectores' : 'Industries', SEO_PATHS.sectores],
+            ].map(([label, href]) => (
+              <a
+                key={href}
+                href={href}
+                className="font-bold text-base py-2 border-b border-gray-200 dark:border-gray-800 flex items-center justify-between text-[#000000] dark:text-[#fbfbfb]"
+              >
+                <span>{label}</span>
+                <ChevronRight className="w-4 h-4 text-[#cd326c]" />
+              </a>
+            ))}
             <a
               href="#contacto"
               onClick={() => setMobileMenuOpen(false)}
@@ -633,8 +669,9 @@ function App() {
 
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
               {t.services.items.map((item, idx) => (
-                <div
+                <a
                   key={idx}
+                  href={SERVICE_LINKS[idx] ?? SEO_PATHS.catalogo}
                   className="theme-card p-6 sm:p-8 flex flex-col justify-between group bg-white dark:bg-[#191818]"
                 >
                   <div>
@@ -650,12 +687,130 @@ function App() {
                   <div className="pt-5 mt-5 border-t border-gray-200 dark:border-gray-800 flex items-center justify-between text-xs font-bold text-[#cd326c]">
                     <span className="uppercase tracking-wider flex items-center gap-1">
                       <CheckCircle2 className="w-3.5 h-3.5 text-[#cd326c]" />
-                      {lang === 'es' ? 'Implementación Lista' : 'Turnkey Setup'}
+                      {lang === 'es' ? 'Ver cómo funciona' : 'See how it works'}
                     </span>
                     <ChevronRight className="w-4 h-4 opacity-60 group-hover:opacity-100 group-hover:translate-x-1 transition-all" />
                   </div>
-                </div>
+                </a>
               ))}
+            </div>
+
+            <div className="mt-12 theme-card p-6 sm:p-8 bg-white dark:bg-[#191818]">
+              <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-5">
+                <div>
+                  <h3 className="text-xl font-bold font-dela text-[#000000] dark:text-[#fbfbfb]">
+                    {lang === 'es' ? `Más de ${CATALOG_COUNT} automatizaciones listas para tu empresa` : `${CATALOG_COUNT}+ automations ready for your business`}
+                  </h3>
+                  <p className="text-sm text-[#000000] dark:text-slate-300 mt-1">
+                    {lang === 'es'
+                      ? 'IA, finanzas, inventario, nómina, datos e integraciones. Explora el catálogo completo.'
+                      : 'AI, finance, inventory, payroll, data and integrations. Explore the full catalog.'}
+                  </p>
+                </div>
+                <a
+                  href={SEO_PATHS.catalogo}
+                  className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-lg bg-[#d01926] hover:bg-[#cd326c] text-white font-bold text-xs uppercase tracking-wider shrink-0 transition-colors"
+                >
+                  <LayoutGrid className="w-4 h-4" />
+                  {lang === 'es' ? 'Ver catálogo completo' : 'View full catalog'}
+                </a>
+              </div>
+              <ul className="flex flex-wrap gap-2">
+                {FEATURED_CATALOG.map(([label, href]) => (
+                  <li key={href}>
+                    <a
+                      href={href}
+                      className="inline-block px-3 py-1.5 rounded-full border border-[#cd326c]/25 bg-[#cd326c]/10 text-xs font-bold text-[#000000] dark:text-[#fbfbfb] hover:border-[#cd326c] hover:text-[#cd326c] transition-colors"
+                    >
+                      {label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section
+          id="soluciones"
+          ref={addToSections}
+          className="px-4 py-20 bg-gray-50 dark:bg-[#161515] border-b border-gray-200 dark:border-gray-800"
+        >
+          <div className="max-w-7xl mx-auto">
+            <div className="text-center max-w-3xl mx-auto mb-12">
+              <h2 className="text-3xl sm:text-4xl font-black tracking-tight mb-4 font-dela text-[#000000] dark:text-[#fbfbfb]">
+                {lang === 'es' ? 'Soluciones según el ' : 'Solutions for your '}
+                <span className="text-[#cd326c]">{lang === 'es' ? 'tamaño y sector de tu empresa' : 'company size and industry'}</span>
+              </h2>
+              <p className="text-base text-[#000000] dark:text-slate-300 font-medium">
+                {lang === 'es'
+                  ? 'Una pyme y una gran empresa no automatizan igual. Encuentra el camino que se ajusta a tu operación.'
+                  : 'SMBs and enterprises automate differently. Find the path that fits your operation.'}
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-10">
+              {[
+                {
+                  href: SEO_PATHS.pymes,
+                  icon: <Store className="w-6 h-6" />,
+                  title: lang === 'es' ? 'Automatización para pymes' : 'Automation for SMBs',
+                  text:
+                    lang === 'es'
+                      ? 'Proyectos de 1 a 3 semanas que se pagan solos: WhatsApp, facturación, cobranza, inventario y Excel, sin cambiar tus herramientas.'
+                      : '1–3 week projects that pay for themselves: WhatsApp, invoicing, collections, inventory and Excel, with the tools you already use.',
+                },
+                {
+                  href: SEO_PATHS.empresas,
+                  icon: <Building2 className="w-6 h-6" />,
+                  title: lang === 'es' ? 'Automatización para empresas' : 'Enterprise automation',
+                  text:
+                    lang === 'es'
+                      ? 'Integración de ERP y CRM, RPA, agentes de IA y software a la medida con seguridad, trazabilidad y código de tu propiedad.'
+                      : 'ERP and CRM integration, RPA, AI agents and custom software with security, traceability and code you own.',
+                },
+              ].map((card) => (
+                <a key={card.href} href={card.href} className="theme-card p-6 sm:p-8 group bg-white dark:bg-[#191818] flex gap-5">
+                  <div className="w-12 h-12 shrink-0 rounded-lg bg-[#cd326c]/15 border border-[#cd326c]/30 text-[#cd326c] flex items-center justify-center group-hover:bg-[#d01926] group-hover:text-white transition-colors">
+                    {card.icon}
+                  </div>
+                  <div>
+                    <h3 className="text-xl font-bold mb-2 font-dela text-[#000000] dark:text-[#fbfbfb]">{card.title}</h3>
+                    <p className="text-sm text-[#000000] dark:text-slate-300 leading-relaxed mb-3">{card.text}</p>
+                    <span className="text-xs font-bold uppercase tracking-wider text-[#cd326c] inline-flex items-center gap-1">
+                      {lang === 'es' ? 'Ver soluciones' : 'See solutions'}
+                      <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
+                    </span>
+                  </div>
+                </a>
+              ))}
+            </div>
+
+            <div className="text-center">
+              <h3 className="text-sm font-extrabold uppercase tracking-widest text-[#cd326c] mb-4">
+                {lang === 'es' ? `Automatización por sector · ${SECTOR_COUNT} industrias` : `Automation by industry · ${SECTOR_COUNT} sectors`}
+              </h3>
+              <ul className="flex flex-wrap justify-center gap-2">
+                {FEATURED_SECTORS.map(([label, href]) => (
+                  <li key={href}>
+                    <a
+                      href={href}
+                      className="inline-block px-3.5 py-2 rounded-lg border border-gray-200 dark:border-gray-800 bg-white dark:bg-[#191818] text-sm font-bold text-[#000000] dark:text-[#fbfbfb] hover:border-[#cd326c] hover:text-[#cd326c] transition-colors"
+                    >
+                      {label}
+                    </a>
+                  </li>
+                ))}
+                <li>
+                  <a
+                    href={SEO_PATHS.sectores}
+                    className="inline-flex items-center gap-1 px-3.5 py-2 rounded-lg bg-[#cd326c] text-white text-sm font-bold hover:bg-[#d01926] transition-colors"
+                  >
+                    {lang === 'es' ? 'Todos los sectores' : 'All industries'}
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </a>
+                </li>
+              </ul>
             </div>
           </div>
         </section>
@@ -950,6 +1105,24 @@ function App() {
               </div>
 
             </div>
+            <div className="mt-10 flex flex-col sm:flex-row sm:items-center justify-center gap-3 text-center">
+              <span className="text-sm font-bold text-[#000000] dark:text-slate-300">
+                {lang === 'es' ? 'Las soluciones detrás de estos casos:' : 'The solutions behind these cases:'}
+              </span>
+              <ul className="flex flex-wrap justify-center gap-2">
+                {CASE_LINKS.map(([label, href]) => (
+                  <li key={href}>
+                    <a
+                      href={href}
+                      className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full border border-[#cd326c]/30 text-xs font-bold text-[#cd326c] hover:bg-[#cd326c] hover:text-white transition-colors"
+                    >
+                      {label}
+                      <ArrowRight className="w-3 h-3" />
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
         </section>
 
@@ -987,6 +1160,36 @@ function App() {
                   <CheckCircle2 className="w-4 h-4 text-[#cd326c] shrink-0" />
                   <span>Infraestructura global con latencia ultra baja.</span>
                 </div>
+              </div>
+
+              <div className="mt-8 max-w-md mx-auto lg:mx-0 text-left">
+                <h3 className="text-xs font-extrabold uppercase tracking-widest text-[#cd326c] mb-3">
+                  {lang === 'es' ? `Atendemos empresas en ${CITY_COUNT} ciudades de Colombia` : `Serving businesses in ${CITY_COUNT} Colombian cities`}
+                </h3>
+                <ul className="flex flex-wrap gap-2">
+                  {FEATURED_CITIES.map(([label, href]) => (
+                    <li key={href}>
+                      <a
+                        href={href}
+                        className="inline-block px-2.5 py-1 rounded-md border border-gray-200 dark:border-gray-700 text-xs font-bold text-[#000000] dark:text-slate-200 hover:border-[#cd326c] hover:text-[#cd326c] transition-colors"
+                      >
+                        {label}
+                      </a>
+                    </li>
+                  ))}
+                  <li>
+                    <a
+                      href={SEO_PATHS.ciudades}
+                      className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-[#d01926] text-white text-xs font-bold hover:bg-[#cd326c] transition-colors"
+                    >
+                      {lang === 'es' ? 'Ver todas' : 'See all'}
+                      <ArrowRight className="w-3 h-3" />
+                    </a>
+                  </li>
+                </ul>
+                <a href={SEO_PATHS.empresa} className="inline-block mt-4 text-xs font-bold underline text-[#000000] dark:text-slate-300 hover:text-[#cd326c]">
+                  {lang === 'es' ? 'Conoce a DREAMBOAT S.A.S. (NIT 902.134.680-6)' : 'About DREAMBOAT S.A.S. (Tax ID 902.134.680-6)'}
+                </a>
               </div>
             </div>
 

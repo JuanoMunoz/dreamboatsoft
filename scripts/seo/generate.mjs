@@ -6,7 +6,7 @@
 //
 // Uso: node scripts/seo/generate.mjs [outDir=dist]
 
-import { mkdirSync, writeFileSync, copyFileSync, existsSync } from 'node:fs';
+import { mkdirSync, writeFileSync, copyFileSync, existsSync, readFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -176,6 +176,7 @@ const NAV = [
   ['Ciudades', PATHS.ciudades],
   ['Sectores', PATHS.sectores],
   ['Nosotros', PATHS.empresa],
+  ['Calculadora ROI', '/#calculadora'],
 ];
 
 function header(current) {
@@ -852,6 +853,33 @@ const full = [
   ...cities.map((c) => `### ${c.name} (${c.dept})\nURL: ${abs(PATHS.city(c))}\n${c.economy}\nSectores clave: ${c.sectors.map((s) => SEC[s].name).join(', ')}\n`),
 ].join('\n');
 write('llms-full.txt', full + '\n');
+
+// ───────────────────────── Integración con la home (SPA) ─────────────────────────
+// La SPA enlaza a estas páginas desde src/seoLinks.ts y App.tsx: validamos que ningún enlace quede roto
+// y que los contadores mostrados en la home coincidan con los datos reales.
+{
+  const generated = new Set(['/', ...pages.map((p) => p.path)]);
+  // Se valida el código fuente: en el bundle minificado las rutas pueden quedar partidas.
+  const spaFiles = ['index.html', 'src/App.tsx', 'src/seoLinks.ts'].map((f) => join(ROOT, f));
+  const linkRe = /["'`](\/(?:automatizacion|automatizacion-empresas|automatizacion-pymes|catalogo|sectores|empresa|preguntas-frecuentes)\/[a-z0-9\/-]*)["'`]/g;
+  const broken = new Set();
+  let checked = 0;
+  for (const f of spaFiles) {
+    for (const m of readFileSync(f, 'utf8').matchAll(linkRe)) {
+      checked++;
+      if (!generated.has(m[1])) broken.add(m[1]);
+    }
+  }
+  const linksSrc = readFileSync(join(ROOT, 'src/seoLinks.ts'), 'utf8');
+  const expect = { CATALOG_COUNT: catalog.length, CITY_COUNT: cities.length, SECTOR_COUNT: sectors.length };
+  const wrongCounts = Object.entries(expect).filter(([k, v]) => Number((linksSrc.match(new RegExp(k + ' = (\\d+)')) || [])[1]) !== v);
+  if (broken.size || wrongCounts.length) {
+    if (broken.size) console.error('[seo] La home enlaza a páginas inexistentes:\n - ' + [...broken].join('\n - '));
+    for (const [k, v] of wrongCounts) console.error(`[seo] src/seoLinks.ts: ${k} debe ser ${v}`);
+    process.exit(1);
+  }
+  console.log(`[seo] home: ${checked} enlaces hacia páginas SEO verificados`);
+}
 
 const counts = Object.fromEntries(Object.entries(groups).map(([g, e]) => [g, e.length]));
 console.log(`[seo] ${pages.length} páginas generadas en ${OUT}`, counts);
