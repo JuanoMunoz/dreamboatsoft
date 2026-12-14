@@ -14,6 +14,9 @@ import {
   FEATURED_SECTORS,
   FEATURED_CITIES,
 } from './seoLinks';
+import ContactCtas, { WhatsAppIcon } from './ContactCtas';
+import { whatsappUrlFor, CALENDAR_URL, CALENDAR_ANCHOR } from './contact.ts';
+import CalendlyEmbed from './CalendlyEmbed';
 import {
   Bot,
   Mail,
@@ -254,6 +257,8 @@ function App() {
           user_email: formData.user_email,
           company_name: formData.company_name,
           selected_service: formData.selected_service,
+          // Úsalo en la plantilla de auto-respuesta de EmailJS: {{calendar_url}}
+          calendar_url: CALENDAR_URL,
         },
         publicKey
       );
@@ -359,10 +364,14 @@ function App() {
             </button>
 
             <a
-              href="#contacto"
+              href={whatsappUrlFor(lang, t.contactCta.waDefaultContext)}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-cta="whatsapp"
+              data-cta-location="header"
               className="hidden sm:inline-flex items-center gap-2 px-5 py-2 rounded-lg bg-[#d01926] hover:bg-[#cd326c] text-[#fbfbfb] font-bold text-xs uppercase tracking-wider shadow-sm hover:scale-[1.02] transition-all"
             >
-              <Calendar className="w-4 h-4" />
+              <WhatsAppIcon className="w-4 h-4" />
               <span>{t.nav.bookCall}</span>
             </a>
 
@@ -424,11 +433,26 @@ function App() {
               </a>
             ))}
             <a
-              href="#contacto"
+              href={whatsappUrlFor(lang, t.contactCta.waDefaultContext)}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-cta="whatsapp"
+              data-cta-location="mobile_menu"
               onClick={() => setMobileMenuOpen(false)}
-              className="btn bg-[#d01926] text-white font-bold uppercase py-3 w-full mt-2 rounded-lg"
+              className="btn bg-[#d01926] text-white font-bold uppercase py-3 w-full mt-2 rounded-lg flex items-center justify-center gap-2"
             >
+              <WhatsAppIcon className="w-5 h-5" />
               {t.nav.bookCall}
+            </a>
+            <a
+              href={CALENDAR_ANCHOR}
+              data-cta="calendar"
+              data-cta-location="mobile_menu"
+              onClick={() => setMobileMenuOpen(false)}
+              className="btn bg-transparent border-2 border-[#cd326c] text-[#000000] dark:text-[#fbfbfb] font-bold uppercase py-3 w-full rounded-lg flex items-center justify-center gap-2"
+            >
+              <Calendar className="w-4 h-4 text-[#cd326c]" />
+              {t.contactCta.calendar}
             </a>
           </div>
         )}
@@ -462,21 +486,8 @@ function App() {
             {t.hero.subtitle}
           </p>
 
-          <div ref={heroCtaRef} className="flex flex-col sm:flex-row w-full sm:w-auto gap-4 mb-14">
-            <a
-              href="#contacto"
-              className="px-7 py-3.5 rounded-lg bg-[#d01926] hover:bg-[#cd326c] text-[#fbfbfb] font-bold uppercase tracking-wider text-sm shadow-md hover:scale-[1.02] transition-all flex items-center justify-center gap-2"
-            >
-              <Calendar className="w-4 h-4" />
-              <span>{t.hero.callCta}</span>
-            </a>
-            <a
-              href="#calculadora"
-              className="px-7 py-3.5 rounded-lg border border-[#cd326c] text-[#000000] dark:text-[#fbfbfb] hover:bg-[#cd326c] hover:text-[#fbfbfb] font-bold uppercase tracking-wider text-sm transition-all flex items-center justify-center gap-2 bg-white dark:bg-transparent"
-            >
-              <Calculator className="w-4 h-4 text-[#cd326c]" />
-              <span>{t.hero.calculatorCta}</span>
-            </a>
+          <div ref={heroCtaRef} className="w-full sm:w-auto mb-14">
+            <ContactCtas location="hero" />
           </div>
 
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4 w-full max-w-4xl pt-6 border-t border-gray-200 dark:border-gray-800 text-left">
@@ -644,9 +655,19 @@ function App() {
                 </div>
 
                 <a
-                  href="#contacto"
+                  href={whatsappUrlFor(
+                    lang,
+                    lang === 'es'
+                      ? `tareas manuales de mi empresa. Somos ${employees} personas y la calculadora estima que recuperaríamos unas ${hoursSaved} horas al mes. Quiero saber por dónde empezar.`
+                      : `manual work in my company. We are ${employees} people and the calculator estimates we'd recover about ${hoursSaved} hours a month. Where should we start?`
+                  )}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-cta="whatsapp"
+                  data-cta-location="calculator"
                   className="w-full py-3.5 rounded-lg bg-[#d01926] hover:bg-[#cd326c] text-[#fbfbfb] font-bold text-xs uppercase tracking-wider text-center shadow-md hover:scale-[1.02] transition-all flex items-center justify-center gap-2"
                 >
+                  <WhatsAppIcon className="w-4 h-4" />
                   <span>{t.calculator.cta}</span>
                   <ArrowRight className="w-4 h-4" />
                 </a>
@@ -1282,10 +1303,37 @@ function App() {
               <p className="text-xs sm:text-sm text-[#000000] dark:text-slate-300 font-medium">{t.leadForm.subtitle}</p>
             </div>
 
+            <div className="flex justify-center mb-10">
+              <ContactCtas location="contact_section" />
+            </div>
+
+            <div id="agenda" className="scroll-mt-24 mb-10">
+              <h3 className="text-center text-sm font-extrabold uppercase tracking-wider mb-4 text-[#000000] dark:text-[#fbfbfb]">
+                {t.contactCta.calendarHeading}
+              </h3>
+              <CalendlyEmbed isDark={isDark} fallbackLabel={t.contactCta.calendar} />
+            </div>
+
+            <div className="flex items-center gap-3 mb-6 text-xs font-bold uppercase tracking-wider text-gray-500 dark:text-slate-400">
+              <span className="h-px flex-1 bg-gray-200 dark:bg-gray-800" />
+              <span>{t.contactCta.formDivider}</span>
+              <span className="h-px flex-1 bg-gray-200 dark:bg-gray-800" />
+            </div>
+
             {formSubmitted ? (
               <div className="p-6 rounded-lg bg-emerald-500/10 border border-emerald-500/30 text-emerald-800 dark:text-emerald-300 text-center font-bold text-base space-y-2">
                 <div>{t.leadForm.successMsg}</div>
-                <div className="text-xs font-normal opacity-90">Nos pondremos en contacto contigo de inmediato.</div>
+                <div className="text-sm font-normal opacity-90">
+                  {t.contactCta.successCalendar}:{' '}
+                  <a
+                    href={CALENDAR_ANCHOR}
+                    data-cta="calendar"
+                    data-cta-location="form_success"
+                    className="underline font-bold"
+                  >
+                    {t.contactCta.calendar}
+                  </a>
+                </div>
               </div>
             ) : (
               <form onSubmit={handleFormSubmit} className="space-y-4 text-left">
@@ -1392,7 +1440,7 @@ function App() {
                   </span>
                   <span className="flex items-center gap-1">
                     <Clock className="w-3.5 h-3.5 text-[#cd326c]" />
-                    Respuesta en &lt; 15 min
+                    {lang === 'es' ? 'Respuesta en horas hábiles' : 'Reply in business hours'}
                   </span>
                 </div>
               </form>

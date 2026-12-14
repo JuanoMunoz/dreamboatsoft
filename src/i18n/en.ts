@@ -1,6 +1,6 @@
 export const en = {
   nav: {
-    bookCall: 'Book a Call',
+    bookCall: 'Chat on WhatsApp',
     calculator: 'ROI Calculator',
     comparison: 'Comparison',
   },
@@ -138,11 +138,20 @@ export const en = {
       }
     ]
   },
+  contactCta: {
+    whatsapp: 'Chat on WhatsApp',
+    calendar: 'Book 30 minutes',
+    calendarHeading: 'Pick a time that works for you',
+    email: 'or send us an email',
+    waDefaultContext: 'a task in my company: ',
+    formDivider: 'Prefer that we reach out to you?',
+    successCalendar: 'Want to lock in a meeting without waiting? Book 30 minutes here',
+  },
   leadForm: {
     badge: 'Direct Contact',
     titleStart: 'Request your ',
     titleHighlight: 'free consultation',
-    subtitle: 'Leave your details and a specialist will analyze your company to deliver a custom automation plan in under 24 hours.',
+    subtitle: 'Message us on WhatsApp if you have a question now, book 30 minutes for a proper meeting, or email us if you need to send details.',
     namePlaceholder: 'Full Name',
     phonePlaceholder: 'WhatsApp / Phone Number',
     emailPlaceholder: 'Work Email Address',
@@ -155,7 +164,7 @@ export const en = {
       'All of the above',
     ],
     submitBtn: 'Submit & Get Free Automation Plan',
-    successMsg: 'Message received! We will reach out to you via WhatsApp in under 15 minutes.',
+    successMsg: 'Message received! We will reach out on WhatsApp during business hours.',
   },
   cta: {
     titleStart: 'Let\'s talk about your ',

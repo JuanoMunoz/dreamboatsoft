@@ -1,6 +1,6 @@
 export const es = {
   nav: {
-    bookCall: 'Agendar Llamada',
+    bookCall: 'Hablemos por WhatsApp',
     calculator: 'Calculadora ROI',
     comparison: 'Comparativa',
   },
@@ -138,11 +138,20 @@ export const es = {
       }
     ]
   },
+  contactCta: {
+    whatsapp: 'Hablemos por WhatsApp',
+    calendar: 'Agenda 30 minutos',
+    calendarHeading: 'Elige el horario que te sirva',
+    email: 'o escríbenos al correo',
+    waDefaultContext: 'una tarea de mi empresa: ',
+    formDivider: '¿Prefieres que te contactemos nosotros?',
+    successCalendar: 'Si quieres asegurar una reunión sin esperar respuesta, agenda 30 minutos aquí',
+  },
   leadForm: {
     badge: 'Contacto Directo',
     titleStart: 'Solicita tu ',
     titleHighlight: 'asesoría gratuita',
-    subtitle: 'Déjanos tus datos y un especialista analizará tu empresa para entregarte un plan de automatización personalizado en menos de 24 horas.',
+    subtitle: 'Escríbenos por WhatsApp si tienes una duda ya, agenda 30 minutos si quieres una reunión, o escríbenos al correo si necesitas mandar detalles.',
     namePlaceholder: 'Tu Nombre Completo',
     phonePlaceholder: 'Número de WhatsApp / Celular',
     emailPlaceholder: 'Correo Electrónico de Trabajo',
@@ -155,7 +164,7 @@ export const es = {
       'Todo lo Anterior',
     ],
     submitBtn: 'Enviar y Obtener Plan de Automatización',
-    successMsg: '¡Mensaje recibido! Nos comunicaremos contigo en menos de 15 minutos por WhatsApp.',
+    successMsg: '¡Mensaje recibido! Te contactamos por WhatsApp en horas hábiles.',
   },
   cta: {
     titleStart: 'Hablemos de tu ',

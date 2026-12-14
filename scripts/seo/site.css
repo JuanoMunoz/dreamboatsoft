@@ -22,6 +22,13 @@ p{margin:0 0 1em}
 .btn:hover{filter:brightness(1.07)}
 .btn-ghost{background:transparent;color:var(--text)!important;border:1px solid var(--border);box-shadow:none}
 .site-header .btn{padding:9px 14px;font-size:.85rem}
+.btn .ico{width:18px;height:18px;flex-shrink:0}
+.btn-ghost{border:2px solid var(--accent)}
+.contact-ctas{display:flex;flex-direction:column;align-items:flex-start;gap:10px;margin-top:20px}.contact-ctas .actions{display:flex;flex-wrap:wrap;gap:10px;margin:0}
+.mail-link{font-size:.92rem;font-weight:600;color:var(--muted);text-decoration:underline;text-underline-offset:4px}
+.response-time{font-size:.82rem;color:var(--subtle);margin:0}
+.cta .btn-ghost{color:#fbfbfb!important}.cta .mail-link{color:#cbd5e1;position:relative;z-index:1}.cta .response-time{color:#94a3b8;position:relative;z-index:1}.cta .contact-ctas{position:relative;z-index:1}
+@media (max-width:520px){.contact-ctas .actions{flex-direction:column;width:100%}.contact-ctas .btn{width:100%}}
 @media (max-width:760px){.site-header .wrap{flex-wrap:wrap;padding-top:8px;padding-bottom:6px;gap:8px}.nav{order:3;flex-basis:100%;justify-content:flex-start}.site-header .btn{margin-left:auto}.brand img{height:28px}}
 /* hero */
 .hero{position:relative;padding:48px 0 36px;border-bottom:1px solid var(--border);background:radial-gradient(800px 380px at 90% -10%,rgba(205,50,108,.16),transparent 70%),radial-gradient(600px 300px at -10% 110%,rgba(208,25,38,.10),transparent 70%)}

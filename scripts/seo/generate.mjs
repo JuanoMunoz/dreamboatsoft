@@ -14,6 +14,10 @@ import { SITE_URL, company } from './data/company.mjs';
 import { catalog, categories } from './data/catalog.mjs';
 import { sectors } from './data/sectors.mjs';
 import { cities, regions } from './data/cities.mjs';
+import {
+  WHATSAPP_NUMBER, WHATSAPP_DISPLAY, CONTACT_EMAIL, RESPONSE_TIME,
+  whatsappUrlFor, calendarUrl, mailtoUrl, installCtaTracking,
+} from '../../src/contact.ts';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const ROOT = resolve(HERE, '../..');
@@ -87,6 +91,18 @@ const PATHS = {
 };
 const CONTACT = '/#contacto';
 
+// Trío de contacto (misma jerarquía que la SPA, ver src/contact.ts):
+// WhatsApp (botón sólido) › Calendly 30 min (solo borde) › correo (enlace de texto).
+function waLink(location, context, label = 'Hablemos por WhatsApp', cls = 'btn') {
+  return `<a class="${cls}" href="${esc(whatsappUrlFor('es', context || 'una tarea de mi empresa: '))}" target="_blank" rel="noopener noreferrer" data-cta="whatsapp" data-cta-location="${location}">${WA_ICON}<span>${label}</span></a>`;
+}
+const WA_ICON = '<svg class="ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.6-.92-2.2-.24-.58-.49-.5-.67-.5h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.18-1.41-.08-.13-.27-.2-.57-.35M12.04 21.5h-.01a9.43 9.43 0 0 1-4.8-1.32l-.35-.2-3.57.93.96-3.48-.23-.36a9.4 9.4 0 0 1-1.44-5.02c0-5.2 4.24-9.44 9.45-9.44a9.4 9.4 0 0 1 6.68 2.77 9.38 9.38 0 0 1 2.76 6.68c0 5.21-4.24 9.44-9.45 9.44M20.08 3.9A11.3 11.3 0 0 0 12.04.57C5.77.57.66 5.67.66 11.95c0 2 .52 3.96 1.52 5.68L.57 23.5l6.02-1.58a11.36 11.36 0 0 0 5.44 1.39h.01c6.27 0 11.38-5.1 11.38-11.38 0-3.04-1.18-5.9-3.34-8.04"/></svg>';
+function contactCtas(location, waContext) {
+  return `<div class="contact-ctas"><div class="actions">${waLink(location, waContext)}<a class="btn btn-ghost" href="${esc(calendarUrl(location))}" target="_blank" rel="noopener noreferrer" data-cta="calendar" data-cta-location="${location}">Agenda 30 minutos</a></div>
+<a class="mail-link" href="${esc(mailtoUrl())}" data-cta="email" data-cta-location="${location}">o escríbenos al correo</a>
+<p class="response-time">${esc(RESPONSE_TIME.es)}</p></div>`;
+}
+
 // Ciudades con página dedicada para pymes: capitales con mayor tejido empresarial + área metropolitana de la sede.
 const PYME_CITY_SLUGS = ['medellin', 'bogota', 'cali', 'barranquilla', 'cartagena', 'bucaramanga', 'cucuta', 'pereira', 'manizales', 'armenia', 'ibague', 'santa-marta', 'villavicencio', 'pasto', 'neiva', 'monteria', 'valledupar', 'popayan', 'tunja', 'envigado', 'itagui', 'bello', 'sabaneta', 'rionegro', 'soacha', 'chia', 'palmira', 'floridablanca'];
 for (const s of PYME_CITY_SLUGS) if (!CITY[s]) { console.error(`[seo] ciudad pyme inexistente: ${s}`); process.exit(1); }
@@ -134,7 +150,7 @@ const orgSchema = {
   areaServed: [{ '@type': 'Country', name: 'Colombia' }, ...cities.map((c) => ({ '@type': 'City', name: c.name }))],
   knowsAbout: ['Automatización de procesos', 'Desarrollo de software a la medida', 'Inteligencia artificial', 'Agentes de IA', 'Chatbots de WhatsApp', 'Facturación electrónica DIAN', 'RPA', 'Integración de sistemas', 'SEO y GEO'],
   slogan: company.slogan,
-  contactPoint: { '@type': 'ContactPoint', contactType: 'sales', areaServed: 'CO', availableLanguage: ['es', 'en'], url: abs(CONTACT) },
+  contactPoint: { '@type': 'ContactPoint', contactType: 'sales', areaServed: 'CO', availableLanguage: ['es', 'en'], telephone: '+' + WHATSAPP_NUMBER, email: CONTACT_EMAIL, url: abs(CONTACT) },
   sameAs: [company.founderUrl],
   hasOfferCatalog: { '@id': `${SITE_URL}/catalogo/#catalog` },
 };
@@ -185,7 +201,7 @@ function header(current) {
 <header class="site-header"><div class="wrap">
 <a class="brand" href="/" aria-label="DreamboatSoft, inicio"><picture><source srcset="/svg/dreamboat-logo-horizontal-fondo-oscuro.svg" media="(prefers-color-scheme: dark)"><img src="/svg/dreamboat-logo-horizontal-color.svg" alt="DreamboatSoft" width="1725" height="464" fetchpriority="high"></picture></a>
 <nav class="nav" aria-label="Principal">${NAV.map(([n, p]) => `<a href="${p}"${current && current.startsWith(p) ? ' aria-current="page"' : ''}>${n}</a>`).join('')}</nav>
-<a class="btn" href="${CONTACT}">Diagnóstico gratis</a>
+${waLink('header', '', 'WhatsApp')}
 </div></header>`;
 }
 
@@ -221,10 +237,11 @@ function footer() {
 function tracking() {
   return `<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','${company.gtm}');</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=${company.ga4}"></script>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${company.ga4}');</script>`;
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${company.ga4}');</script>
+<script>(${installCtaTracking.toString()})();</script>`;
 }
 
-function page({ path, title, description, h1, eyebrow, lead, crumbs, body, schema = [], faqs = [], ogType = 'website', actions = true }) {
+function page({ path, title, description, h1, eyebrow, lead, crumbs, body, schema = [], faqs = [], ogType = 'website', actions = true, waContext = '' }) {
   const url = abs(path);
   // Títulos largos se truncan en los resultados: sacrificamos el sufijo de marca antes que la palabra clave.
   if (title.length > 70) title = title.replace(/ \| DreamboatSoft$/, '');
@@ -309,15 +326,15 @@ ${crumbHtml}
 ${eyebrow ? `<span class="eyebrow">${esc(eyebrow)}</span>` : ''}
 <h1>${esc(h1)}</h1>
 ${lead ? `<p class="lead">${lead}</p>` : ''}
-${actions ? `<div class="actions"><a class="btn" href="${CONTACT}">Agendar diagnóstico gratuito</a><a class="btn btn-ghost" href="${PATHS.catalogo}">Ver catálogo de automatizaciones</a></div>` : ''}
+${actions ? contactCtas('hero', waContext) : ''}
 <p class="updated">Actualizado el <time datetime="${TODAY}">${TODAY_HUMAN}</time> · ${esc(company.legalName)}, NIT ${esc(company.nitFormatted)}</p>
 </div></div>
 ${body}
 ${faqHtml}
 <section><div class="wrap"><div class="cta">
 <h2>¿Qué tarea manual le está costando más a tu empresa?</h2>
-<p>Agenda un diagnóstico gratuito de 15 minutos. Revisamos tu operación, identificamos las automatizaciones con mayor retorno y te entregamos una propuesta por fases, sin compromiso.</p>
-<a class="btn" href="${CONTACT}">Solicitar diagnóstico gratuito</a>
+<p>Escríbenos por WhatsApp si tienes una duda ya, o agenda 30 minutos para revisar tu operación. Identificamos las automatizaciones con mayor retorno y te entregamos una propuesta por fases, sin compromiso.</p>
+${contactCtas('footer_cta', waContext)}
 </div></div></section>
 </main>
 ${footer()}
@@ -392,6 +409,7 @@ ${PYME_CITY_SLUGS.includes(city.slug) ? `<p style="margin-top:14px"><a href="${P
   const html = page({
     path, title, description,
     h1: `Automatización de procesos y desarrollo de software en ${city.name}`,
+    waContext: `procesos de mi empresa en ${city.name}: `,
     eyebrow: `${city.name} · ${city.dept} · ${regions[city.region]}`,
     lead: `Ayudamos a empresas y pymes de ${esc(where)} a eliminar tareas manuales con automatización, inteligencia artificial y software a la medida: más ventas, menos errores y más tiempo para crecer.`,
     crumbs: [['Inicio', '/'], ['Ciudades', PATHS.ciudades], [city.name, path]],
@@ -472,6 +490,7 @@ for (const it of catalog) {
   add('catalogo', 0.8, 'monthly', path, page({
     path, title, description,
     h1: `${it.name} para empresas en Colombia`,
+    waContext: `mi empresa. Me interesa: ${it.name}.`,
     eyebrow: categories[it.category].name,
     lead: esc(it.short),
     crumbs: [['Inicio', '/'], ['Catálogo', PATHS.catalogo], [categories[it.category].name, PATHS.category(it.category)], [it.name, path]],
@@ -878,7 +897,7 @@ Datos clave:
 - Representante legal y fundador: ${company.legalRepresentative} (${company.founderAlias})
 - Sede: Medellín, Antioquia, Colombia · Cobertura: todo Colombia (${cities.length} ciudades con página dedicada) y LATAM
 - Servicios: ${catalog.length} automatizaciones en ${Object.keys(categories).length} categorías; ${sectors.length} sectores atendidos
-- Contacto: ${abs(CONTACT)}
+- Contacto: WhatsApp ${WHATSAPP_DISPLAY} (https://wa.me/${WHATSAPP_NUMBER}) · correo ${CONTACT_EMAIL} · reunión de 30 minutos: ${calendarUrl('llms')} · ${abs(CONTACT)}
 
 ## Páginas principales
 - [Inicio](${abs('/')}): Desarrollo de software y automatización en Medellín, Colombia y LATAM
