@@ -2,7 +2,7 @@
 
 Este modulo se especializa en la creacion de **anuncios publicitarios de alta conversion** (Meta Ads, Google Display, Campanas de WhatsApp y LinkedIn Ads) disenados para capturar leads y generar ventas para **DreamboatSoft**.
 
-> **Herencia de Marca:** Este documento se rige al 100% por [BRAND_CORE.md](file:///c:/Users/juan.munoz/dev/dreamboat-tech/dreamboatsoft/marketing/BRAND_CORE.md) (Colores `#cd326c`, `#d01926`, `#111010`, tipografia `Dela Gothic One` / `Plus Jakarta Sans`, logo oficial `favicon.webp`, cero emojis y descarga 1:1 en PNG Ultra HD).
+> **Herencia de Marca:** Este documento se rige al 100% por [BRAND_CORE.md](file:///c:/Users/juan.munoz/dev/dreamboat-tech/dreamboatsoft/marketing/BRAND_CORE.md) (Colores `#cd326c`, `#d01926`, `#111010`, tipografia `Dela Gothic One` / `Plus Jakarta Sans`, logo oficial del kit de marca (`public/svg/`), cero emojis y descarga 1:1 en PNG Ultra HD).
 
 ---
 

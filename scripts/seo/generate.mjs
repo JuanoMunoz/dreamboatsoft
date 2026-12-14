@@ -6,7 +6,7 @@
 //
 // Uso: node scripts/seo/generate.mjs [outDir=dist]
 
-import { mkdirSync, writeFileSync, copyFileSync, existsSync, readFileSync } from 'node:fs';
+import { mkdirSync, writeFileSync, copyFileSync, existsSync, readFileSync, readdirSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -78,6 +78,7 @@ const PATHS = {
   sectores: '/sectores/',
   empresa: '/empresa/',
   faq: '/preguntas-frecuentes/',
+  marca: '/marca/',
   city: (c) => `/automatizacion/${c.slug}/`,
   pymeCity: (c) => `/automatizacion-pymes/${c.slug}/`,
   item: (i) => `/catalogo/${i.slug}/`,
@@ -114,8 +115,8 @@ const orgSchema = {
   legalName: company.legalName,
   alternateName: ['Dreamboat SAS', 'DreamboatSoft Colombia', 'Dreamboat Soft'],
   url: SITE_URL + '/',
-  logo: { '@type': 'ImageObject', url: company.logo },
-  image: company.logo,
+  logo: { '@type': 'ImageObject', url: company.logo, width: 512, height: 512, caption: 'Isotipo Dreamboat' },
+  image: [company.shareImage, company.logoFull],
   description: 'Empresa colombiana de desarrollo de software a la medida y automatización de procesos con inteligencia artificial para empresas y pymes en todas las ciudades de Colombia.',
   taxID: company.nit,
   vatID: company.nit,
@@ -132,7 +133,7 @@ const orgSchema = {
   geo: { '@type': 'GeoCoordinates', latitude: company.geo.lat, longitude: company.geo.lng },
   areaServed: [{ '@type': 'Country', name: 'Colombia' }, ...cities.map((c) => ({ '@type': 'City', name: c.name }))],
   knowsAbout: ['Automatización de procesos', 'Desarrollo de software a la medida', 'Inteligencia artificial', 'Agentes de IA', 'Chatbots de WhatsApp', 'Facturación electrónica DIAN', 'RPA', 'Integración de sistemas', 'SEO y GEO'],
-  slogan: 'Software y automatización production grade para empresas colombianas',
+  slogan: company.slogan,
   contactPoint: { '@type': 'ContactPoint', contactType: 'sales', areaServed: 'CO', availableLanguage: ['es', 'en'], url: abs(CONTACT) },
   sameAs: [company.founderUrl],
   hasOfferCatalog: { '@id': `${SITE_URL}/catalogo/#catalog` },
@@ -182,7 +183,7 @@ const NAV = [
 function header(current) {
   return `<a class="skip" href="#contenido">Saltar al contenido</a>
 <header class="site-header"><div class="wrap">
-<a class="brand" href="/" aria-label="DreamboatSoft, inicio"><img src="/seo-assets/logo.webp" alt="DreamboatSoft" width="34" height="34"><span>Dreamboat<b>Soft</b></span></a>
+<a class="brand" href="/" aria-label="DreamboatSoft, inicio"><picture><source srcset="/svg/dreamboat-logo-horizontal-fondo-oscuro.svg" media="(prefers-color-scheme: dark)"><img src="/svg/dreamboat-logo-horizontal-color.svg" alt="DreamboatSoft" width="1725" height="464" fetchpriority="high"></picture></a>
 <nav class="nav" aria-label="Principal">${NAV.map(([n, p]) => `<a href="${p}"${current && current.startsWith(p) ? ' aria-current="page"' : ''}>${n}</a>`).join('')}</nav>
 <a class="btn" href="${CONTACT}">Diagnóstico gratis</a>
 </div></header>`;
@@ -195,7 +196,7 @@ function footer() {
     .map((s) => `<li><a href="${PATHS.item(CAT[s])}">${esc(CAT[s].name)}</a></li>`).join('');
   return `<footer class="site-footer"><div class="wrap">
 <div class="fgrid">
-<div><h2>DreamboatSoft</h2><ul>
+<div><a href="/" class="flogo" aria-label="DreamboatSoft, inicio"><picture><source srcset="/svg/dreamboat-logo-eslogan-fondo-oscuro.svg" media="(prefers-color-scheme: dark)"><img src="/svg/dreamboat-logo-eslogan-color.svg" alt="Dreamboat — Llevamos tus ideas a buen puerto" width="1844" height="464" loading="lazy"></picture></a><h2>DreamboatSoft</h2><ul>
 <li><a href="${PATHS.empresas}">Automatización para empresas</a></li>
 <li><a href="${PATHS.pymes}">Automatización para pymes</a></li>
 <li><a href="${PATHS.catalogo}">Catálogo de automatizaciones</a></li>
@@ -203,6 +204,7 @@ function footer() {
 <li><a href="${PATHS.sectores}">Sectores</a></li>
 <li><a href="${PATHS.faq}">Preguntas frecuentes</a></li>
 <li><a href="${PATHS.empresa}">Sobre DREAMBOAT S.A.S.</a></li>
+<li><a href="${PATHS.marca}">Kit de marca</a></li>
 <li><a href="${CONTACT}">Contacto</a></li>
 </ul></div>
 <div><h2>Soluciones más buscadas</h2><ul>${topItems}</ul></div>
@@ -263,7 +265,7 @@ function page({ path, title, description, h1, eyebrow, lead, crumbs, body, schem
 <link rel="alternate" hreflang="x-default" href="${url}">
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
 <meta name="author" content="${esc(company.legalName)}">
-<meta name="theme-color" content="#cd326c">
+<meta name="theme-color" content="${company.brandColor}">
 <meta name="geo.region" content="CO">
 <meta name="geo.placename" content="Colombia">
 <meta property="og:type" content="${ogType}">
@@ -272,11 +274,24 @@ function page({ path, title, description, h1, eyebrow, lead, crumbs, body, schem
 <meta property="og:url" content="${url}">
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(description)}">
-<meta property="og:image" content="${abs('/seo-assets/logo.webp')}">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="${company.shareImage}">
+<meta property="og:image:secure_url" content="${company.shareImage}">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Dreamboat — ${esc(company.slogan)} Tecnología, innovación y software.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="${company.shareImage}">
 <meta name="twitter:title" content="${esc(title)}">
 <meta name="twitter:description" content="${esc(description)}">
-<link rel="icon" type="image/webp" href="/favicon.webp">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/svg+xml" href="/favicon/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon/favicon-16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/favicon/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="application-name" content="DreamboatSoft">
+<meta name="apple-mobile-web-app-title" content="Dreamboat">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -732,6 +747,56 @@ for (const s of sectors) {
   }));
 }
 
+
+// ---------- Kit de marca ----------
+{
+  const path = PATHS.marca;
+  const logos = [
+    ['logo-horizontal', 'Logo horizontal', 'Uso principal en encabezados, firmas y documentos.'],
+    ['logo-completo', 'Logo completo', 'Logo con eslogan corto para presentaciones y piezas comerciales.'],
+    ['logo-eslogan', 'Logo con eslogan', '"Llevamos tus ideas a buen puerto." Para pies de página y material institucional.'],
+    ['logo-vertical', 'Logo vertical', 'Para espacios cuadrados o verticales: perfiles, stands, merchandising.'],
+    ['isotipo', 'Isotipo', 'El velero en forma de D. Para favicon, avatares y aplicaciones pequeñas.'],
+  ].map(([key, name, use]) => {
+    // Tamaños PNG disponibles leídos del kit en public/png (p. ej. 800px, 1600px, 3200px).
+    const prefix = `dreamboat-${key}-color-`;
+    const sizes = readdirSync(join(ROOT, 'public/png'))
+      .filter((f) => f.startsWith(prefix) && /^\d+px\.png$/.test(f.slice(prefix.length)))
+      .map((f) => f.slice(prefix.length, -4))
+      .sort((a, b) => parseInt(a) - parseInt(b));
+    return [key, name, use, sizes[Math.floor(sizes.length / 2)], sizes];
+  });
+  const versions = [['color', 'Color', 'sobre fondos claros'], ['negro', 'Negro', 'una tinta, fondos claros'], ['fondo-oscuro', 'Fondo oscuro', 'sobre fondos oscuros'], ['blanco', 'Blanco', 'una tinta, fondos oscuros']];
+  const dl = (href, label) => `<a href="${href}" download>${label}</a>`;
+  const logoBlock = ([key, name, use, , sizes]) => `<section><div class="wrap"><h2>${esc(name)}</h2><p>${esc(use)}</p><div class="grid">${versions.map(([v, vn, vu]) => {
+    const dark = v === 'fondo-oscuro' || v === 'blanco';
+    const base = `dreamboat-${key}-${v}`;
+    return `<article class="card brand-card"><div class="swatch${dark ? ' swatch-dark' : ''}"><img src="/svg/${base}.svg" alt="${esc(name)} Dreamboat versión ${esc(vn.toLowerCase())}" loading="lazy"></div><h3>${esc(vn)}</h3><p>Uso: ${esc(vu)}.</p><p class="dls">${dl(`/svg/${base}.svg`, 'SVG')} · ${sizes.map((sz) => dl(`/png/${base}-${sz}.png`, `PNG ${sz}`)).join(' · ')} · ${dl(`/jpg/${base}.jpg`, 'JPG')} · ${dl(`/pdf/${base}.pdf`, 'PDF')} · ${dl(`/eps/${base}.eps`, 'EPS')}</p></article>`;
+  }).join('')}</div></div></section>`;
+  const social = [['imagen-compartir.png', 'Imagen para compartir (Open Graph)', '1200 × 630'], ['perfil-1080.png', 'Foto de perfil', '1080 × 1080'], ['post-cuadrado.png', 'Post cuadrado', '1080 × 1080'], ['historia.png', 'Historia / Reel', '1080 × 1920'], ['portada-linkedin.png', 'Portada de LinkedIn', '1584 × 396']];
+  add('paginas', 0.5, 'yearly', path, page({
+    path,
+    title: 'Kit de marca Dreamboat: logos, isotipo y colores | DreamboatSoft',
+    description: 'Descarga el kit de marca oficial de Dreamboat (DREAMBOAT S.A.S.): logos en SVG, PNG, JPG, PDF y EPS, isotipo, favicon, piezas para redes y colores oficiales.',
+    h1: 'Kit de marca Dreamboat',
+    eyebrow: 'Logos y recursos oficiales',
+    lead: `Recursos oficiales de la marca DreamboatSoft de ${esc(company.legalName)} para prensa, aliados y clientes. Usa siempre los archivos originales y respeta las versiones para fondos claros y oscuros.`,
+    crumbs: [['Inicio', '/'], ['Kit de marca', path]],
+    actions: false,
+    body: [
+      section('Descarga completa', `<p class="summary">Todos los logos en todos los formatos en un solo archivo: <a href="/dreamboat-kit-de-marca.zip" download><strong>dreamboat-kit-de-marca.zip</strong></a>. Los formatos SVG, EPS y PDF son vectoriales (imprenta y diseño); los PNG tienen fondo transparente.</p>`),
+      section('Colores y tipografía', `<div class="grid grid-sm"><article class="card"><div class="color" style="background:#C74060"></div><h3>Rosa Dreamboat</h3><p>#C74060</p></article><article class="card"><div class="color" style="background:#111114"></div><h3>Negro</h3><p>#111114</p></article><article class="card"><div class="color" style="background:#FFFFFF;border:1px solid var(--border)"></div><h3>Blanco</h3><p>#FFFFFF</p></article></div><p style="margin-top:14px">Tipografía del logotipo: <strong>Poppins</strong> SemiBold y Medium (convertida a trazados en los archivos).</p>`),
+      logos.map(logoBlock).join('\n'),
+      section('Piezas para redes sociales', `<div class="grid">${social.map(([f, n, d]) => `<article class="card brand-card"><div class="swatch"><img src="/redes/${f}" alt="${esc(n)} Dreamboat" loading="lazy"></div><h3>${esc(n)}</h3><p>${d} px · ${dl(`/redes/${f}`, 'Descargar PNG')}</p></article>`).join('')}</div>`),
+      section('Favicon e iconos de aplicación', `<p>Iconos listos para web, Android, iOS y Windows:</p><ul class="chips">${['favicon.ico', 'favicon.svg', 'favicon-16.png', 'favicon-32.png', 'favicon-48.png', 'favicon-64.png', 'favicon-128.png', 'favicon-256.png', 'apple-touch-icon.png', 'android-192.png', 'android-512.png', 'maskable-192.png', 'maskable-512.png'].map((f) => `<li><a href="/favicon/${f}" download>${f}</a></li>`).join('')}</ul>`),
+    ].join('\n'),
+    schema: [{
+      '@type': 'ImageGallery', name: 'Kit de marca Dreamboat', url: abs(path), about: { '@id': ORG_ID },
+      associatedMedia: logos.map(([key, name, , sz]) => ({ '@type': 'ImageObject', name: `${name} Dreamboat`, contentUrl: abs(`/png/dreamboat-${key}-color-${sz}.png`), encodingFormat: 'image/png', creator: { '@id': ORG_ID }, copyrightHolder: { '@id': ORG_ID } })),
+    }],
+  }));
+}
+
 // ---------- 404 ----------
 const notFound = page({
   path: '/404/',
@@ -757,7 +822,6 @@ write('404.html', notFound);
 mkdirSync(join(OUT, 'seo-assets'), { recursive: true });
 copyFileSync(join(HERE, 'site.css'), join(OUT, 'seo-assets/site.css'));
 copyFileSync(join(ROOT, 'src/assets/fonts/dela-gothic-one-0-400-normal.woff2'), join(OUT, 'seo-assets/dela-gothic-one.woff2'));
-copyFileSync(join(ROOT, 'src/assets/logo-dreamboatsoft.webp'), join(OUT, 'seo-assets/logo.webp'));
 
 // sitemaps
 const urlEntry = (loc, priority, changefreq) => `  <url>\n    <loc>${loc}</loc>\n    <lastmod>${TODAY}</lastmod>\n    <changefreq>${changefreq}</changefreq>\n    <priority>${priority.toFixed(1)}</priority>\n  </url>`;
@@ -861,7 +925,7 @@ write('llms-full.txt', full + '\n');
   const generated = new Set(['/', ...pages.map((p) => p.path)]);
   // Se valida el código fuente: en el bundle minificado las rutas pueden quedar partidas.
   const spaFiles = ['index.html', 'src/App.tsx', 'src/seoLinks.ts'].map((f) => join(ROOT, f));
-  const linkRe = /["'`](\/(?:automatizacion|automatizacion-empresas|automatizacion-pymes|catalogo|sectores|empresa|preguntas-frecuentes)\/[a-z0-9\/-]*)["'`]/g;
+  const linkRe = /["'`](\/(?:automatizacion|automatizacion-empresas|automatizacion-pymes|catalogo|sectores|empresa|marca|preguntas-frecuentes)\/[a-z0-9\/-]*)["'`]/g;
   const broken = new Set();
   let checked = 0;
   for (const f of spaFiles) {
@@ -879,6 +943,21 @@ write('llms-full.txt', full + '\n');
     process.exit(1);
   }
   console.log(`[seo] home: ${checked} enlaces hacia páginas SEO verificados`);
+}
+
+// ───────────────────────── Archivos del kit de marca ─────────────────────────
+// Toda referencia a /svg, /png, /jpg, /pdf, /eps, /redes o /favicon debe existir en public/.
+{
+  const missing = new Set();
+  const assetRe = /(?:href|src|srcset|content)=\{?"(?:https:\/\/dreamboatsoft\.com)?(\/(?:svg|png|jpg|pdf|eps|redes|favicon)\/[^"?#]+|\/favicon\.ico|\/site\.webmanifest|\/dreamboat-kit-de-marca\.zip)"/g;
+  const sources = [...pages.map((p) => p.html), readFileSync(join(ROOT, 'index.html'), 'utf8'), readFileSync(join(ROOT, 'src/App.tsx'), 'utf8')];
+  let checked = 0;
+  for (const html of sources) for (const m of html.matchAll(assetRe)) { checked++; if (!existsSync(join(ROOT, 'public', m[1]))) missing.add(m[1]); }
+  if (missing.size) {
+    console.error('[seo] Archivos de marca inexistentes en public/:\n - ' + [...missing].join('\n - '));
+    process.exit(1);
+  }
+  console.log(`[seo] marca: ${checked} referencias a logos e iconos verificadas`);
 }
 
 const counts = Object.fromEntries(Object.entries(groups).map(([g, e]) => [g, e.length]));

@@ -3,7 +3,6 @@ import { useI18n } from './i18n';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import emailjs from '@emailjs/browser';
-import logoImg from './assets/logo-dreamboatsoft.webp';
 import {
   SEO_PATHS,
   CATALOG_COUNT,
@@ -93,6 +92,7 @@ const FOOTER_LINKS: { title: string; links: [string, string][] }[] = [
       ['Pymes en Cali', '/automatizacion-pymes/cali/'],
       ['Pymes en Bucaramanga', '/automatizacion-pymes/bucaramanga/'],
       ['Sobre DREAMBOAT S.A.S.', '/empresa/'],
+      ['Kit de marca', '/marca/'],
     ],
   },
 ];
@@ -295,16 +295,23 @@ function App() {
       <header className="header-glass sticky top-0 z-50 transition-colors duration-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 py-3.5 flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <a href="#" className="group flex items-center gap-2.5" aria-label="DreamboatSoft home">
+            <a href="#" className="group flex items-center" aria-label="DreamboatSoft, inicio">
+              {/* Logo horizontal del kit de marca: versión color en tema claro, fondo-oscuro en tema oscuro */}
               <img
-                src={logoImg}
+                src="/svg/dreamboat-logo-horizontal-color.svg"
                 alt="DreamboatSoft"
-                className="h-9 sm:h-10 w-auto object-contain group-hover:scale-105 transition-transform"
+                width={1725}
+                height={464}
+                fetchPriority="high"
+                className="h-7 sm:h-9 w-auto dark:hidden group-hover:scale-[1.03] transition-transform"
               />
-              <span className="hidden md:flex items-baseline gap-0.5 font-black font-dela text-lg tracking-wide uppercase">
-                <span className="text-[#000000] dark:text-[#fbfbfb]">Dreamboat</span>
-                <span className="text-[#cd326c]">Soft</span>
-              </span>
+              <img
+                src="/svg/dreamboat-logo-horizontal-fondo-oscuro.svg"
+                alt="DreamboatSoft"
+                width={1725}
+                height={464}
+                className="h-7 sm:h-9 w-auto hidden dark:block group-hover:scale-[1.03] transition-transform"
+              />
             </a>
           </div>
 
@@ -1398,6 +1405,12 @@ function App() {
         aria-label={lang === 'es' ? 'Soluciones y cobertura' : 'Solutions and coverage'}
         className="border-t border-gray-200 dark:border-gray-800 px-4 sm:px-6 py-10 bg-gray-50 dark:bg-[#161515] text-sm"
       >
+        <div className="max-w-7xl mx-auto mb-8">
+          <a href="/" aria-label="DreamboatSoft, inicio" className="inline-block">
+            <img src="/svg/dreamboat-logo-eslogan-color.svg" alt="Dreamboat — Llevamos tus ideas a buen puerto" width={1844} height={464} loading="lazy" className="h-12 sm:h-14 w-auto dark:hidden" />
+            <img src="/svg/dreamboat-logo-eslogan-fondo-oscuro.svg" alt="Dreamboat — Llevamos tus ideas a buen puerto" width={1844} height={464} loading="lazy" className="h-12 sm:h-14 w-auto hidden dark:block" />
+          </a>
+        </div>
         <div className="max-w-7xl mx-auto grid gap-8 grid-cols-2 md:grid-cols-4">
           {FOOTER_LINKS.map((col) => (
             <div key={col.title}>

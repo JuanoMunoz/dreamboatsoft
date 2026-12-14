@@ -1,0 +1,8 @@
+DREAMBOAT - kit de marca
+Colores: rosa #C74060 | negro #111114 | blanco #FFFFFF
+Tipografía: Poppins (SemiBold y Medium). En los logos ya está convertida a trazados.
+svg/ eps/ pdf/  vectoriales (imprenta y diseño), en RGB
+png/            fondo transparente
+jpg/            fondo blanco u oscuro
+favicon/ redes/ web y redes sociales
+"fondo-oscuro" y "blanco" van sobre fondos oscuros.

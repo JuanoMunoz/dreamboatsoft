@@ -10,8 +10,10 @@ Este documento centraliza toda la inteligencia de marca, diseno, paleta de color
   * Composicion tipografica: **Dreamboat** (`#fbfbfb` en dark mode / `#000000` en light mode) + **Soft** (`#cd326c`).
 * **Propuesta de Valor:** *Startup Colombiana de Automatizacion - Duplica tus ventas y ahorra +40h al mes. Liberamos a las PYMEs de tareas manuales repetitivas.*
 * **Firma / Origen:** *Medellin, Colombia* - Dominio: `dreamboatsoft.com`.
-* **Logo Oficial:** [public/favicon.webp](file:///c:/Users/juan.munoz/dev/dreamboat-tech/dreamboatsoft/public/favicon.webp)
-  * Implementacion en HTML: `<img class="logo" src="favicon.webp" alt="DreamboatSoft">` con filtro de resplandor `drop-shadow(0 0 16px rgba(205,50,108,0.6))`.
+* **Logo Oficial:** kit de marca en `public/` (ver `public/LEEME.txt` y la pagina `/marca/`). Colores del kit: rosa `#C74060`, negro `#111114`, blanco `#FFFFFF`; tipografia del logotipo Poppins.
+  * Sobre fondos oscuros usar las versiones `fondo-oscuro` o `blanco`; sobre fondos claros `color` o `negro`.
+  * Isotipo: `<img class="logo" src="/svg/dreamboat-isotipo-fondo-oscuro.svg" alt="DreamboatSoft">`. Logo horizontal: `/svg/dreamboat-logo-horizontal-fondo-oscuro.svg`.
+  * Favicon e iconos: `public/favicon/`. Imagen para compartir (OG): `public/redes/imagen-compartir.png`.
 
 ---
 

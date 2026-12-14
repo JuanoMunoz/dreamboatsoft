@@ -2,7 +2,7 @@
 
 Este modulo se especializa en la creacion de **contenido organico, posts educativos, carruseles, infografias y casos de exito** para las redes sociales de **DreamboatSoft** (Instagram, LinkedIn, X/Twitter, Facebook y WhatsApp Channel).
 
-> **Herencia de Marca:** Este documento se rige al 100% por [BRAND_CORE.md](file:///c:/Users/juan.munoz/dev/dreamboat-tech/dreamboatsoft/marketing/BRAND_CORE.md) (Colores `#cd326c`, `#d01926`, `#111010`, tipografia `Dela Gothic One` / `Plus Jakarta Sans`, logotipo `favicon.webp`, cero emojis y descarga 1:1 en PNG Ultra HD).
+> **Herencia de Marca:** Este documento se rige al 100% por [BRAND_CORE.md](file:///c:/Users/juan.munoz/dev/dreamboat-tech/dreamboatsoft/marketing/BRAND_CORE.md) (Colores `#cd326c`, `#d01926`, `#111010`, tipografia `Dela Gothic One` / `Plus Jakarta Sans`, logotipo del kit de marca (`public/svg/`), cero emojis y descarga 1:1 en PNG Ultra HD).
 
 ---
 

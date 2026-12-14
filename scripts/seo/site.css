@@ -15,14 +15,14 @@ p{margin:0 0 1em}
 .site-header{position:sticky;top:0;z-index:50;background:var(--header);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
 .site-header .wrap{display:flex;align-items:center;gap:16px;min-height:62px}
 .brand{display:flex;align-items:center;gap:10px;color:var(--text);font-family:'Dela Gothic One',sans-serif;font-size:1.05rem;text-transform:uppercase;white-space:nowrap}
-.brand:hover{text-decoration:none}.brand img{height:34px;width:auto}.brand b{color:var(--accent);font-weight:400}
+.brand:hover{text-decoration:none}.brand img{height:34px;width:auto;display:block}
 .nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;flex:1;justify-content:center}.nav::-webkit-scrollbar{display:none}
 .nav a{color:var(--muted);font-weight:700;font-size:.88rem;padding:8px 10px;border-radius:8px;white-space:nowrap}.nav a:hover,.nav a[aria-current]{color:var(--accent);text-decoration:none;background:var(--chip)}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:linear-gradient(90deg,var(--accent-2),var(--accent));color:#fff!important;font-weight:800;padding:12px 20px;border-radius:10px;border:0;text-decoration:none!important;box-shadow:0 8px 22px -8px rgba(205,50,108,.6);white-space:nowrap}
 .btn:hover{filter:brightness(1.07)}
 .btn-ghost{background:transparent;color:var(--text)!important;border:1px solid var(--border);box-shadow:none}
 .site-header .btn{padding:9px 14px;font-size:.85rem}
-@media (max-width:760px){.site-header .wrap{flex-wrap:wrap;padding-top:8px;padding-bottom:6px;gap:8px}.nav{order:3;flex-basis:100%;justify-content:flex-start}.site-header .btn{margin-left:auto}.brand span{display:none}}
+@media (max-width:760px){.site-header .wrap{flex-wrap:wrap;padding-top:8px;padding-bottom:6px;gap:8px}.nav{order:3;flex-basis:100%;justify-content:flex-start}.site-header .btn{margin-left:auto}.brand img{height:28px}}
 /* hero */
 .hero{position:relative;padding:48px 0 36px;border-bottom:1px solid var(--border);background:radial-gradient(800px 380px at 90% -10%,rgba(205,50,108,.16),transparent 70%),radial-gradient(600px 300px at -10% 110%,rgba(208,25,38,.10),transparent 70%)}
 .hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(205,50,108,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(205,50,108,.05) 1px,transparent 1px);background-size:56px 56px;pointer-events:none;mask-image:linear-gradient(#000,transparent)}
@@ -69,3 +69,10 @@ table.facts th{width:38%;color:var(--subtle);font-weight:700;font-size:.9rem}
 .fgrid{display:grid;gap:24px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
 .site-footer ul{list-style:none;margin:0;padding:0}.site-footer li{padding:3px 0}.site-footer a{color:var(--muted)}.site-footer a:hover{color:var(--accent)}
 .legal{border-top:1px solid var(--border);margin-top:28px;padding-top:18px;font-size:.82rem;color:var(--subtle)}
+/* logos del kit de marca */
+.flogo{display:inline-block;margin-bottom:14px}.flogo img{height:44px;width:auto;display:block}
+.brand-card .swatch{background:#fff;border:1px solid var(--border);border-radius:10px;height:150px;display:flex;align-items:center;justify-content:center;padding:18px;margin-bottom:12px}
+.brand-card .swatch-dark{background:#111114}
+.brand-card .swatch img{max-height:100%;max-width:100%;object-fit:contain}
+.brand-card .dls{font-size:.82rem;margin-top:8px}
+.color{height:70px;border-radius:10px;margin-bottom:10px}

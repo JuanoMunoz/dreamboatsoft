@@ -1,0 +1,18 @@
+{
+  "name": "DreamboatSoft — Software y automatización en Colombia",
+  "short_name": "Dreamboat",
+  "description": "Desarrollo de software a la medida y automatización con IA para empresas y pymes en Colombia.",
+  "lang": "es-CO",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#C74060",
+  "icons": [
+    { "src": "/favicon/favicon.svg", "type": "image/svg+xml", "sizes": "any" },
+    { "src": "/favicon/android-192.png", "type": "image/png", "sizes": "192x192", "purpose": "any" },
+    { "src": "/favicon/android-512.png", "type": "image/png", "sizes": "512x512", "purpose": "any" },
+    { "src": "/favicon/maskable-192.png", "type": "image/png", "sizes": "192x192", "purpose": "maskable" },
+    { "src": "/favicon/maskable-512.png", "type": "image/png", "sizes": "512x512", "purpose": "maskable" }
+  ]
+}
